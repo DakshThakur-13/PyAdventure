@@ -1,0 +1,18 @@
+{
+  "quests": [
+    {
+      "id": "restore_crown",
+      "title": "Restore the Crown",
+      "description": "Return the Golden Crown to the Observatory to free the Astronomer's spirit.",
+      "steps": [
+        "Find the Golden Crown in the King's Chambers",
+        "Bring the Crown to the Observatory",
+        "Witness the Astronomer's release"
+      ],
+      "rewards": {
+        "score": 100,
+        "achievement": "justice_served"
+      }
+    }
+  ]
+}

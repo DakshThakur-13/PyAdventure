@@ -1,0 +1,153 @@
+{
+    "items_definitions": {
+        "healing potion": {
+            "heals": 40,
+            "description": "A bubbling red liquid that restores health."
+        },
+        "Invisibility Potion": {
+            "description": "A shimmering liquid that makes the user transparent for a short time."
+        },
+        "Torch": {
+            "description": "A sturdy wooden torch. It could illuminate dark places."
+        },
+        "Ancient Scroll": {
+            "description": "An old scroll with mysterious writing. It seems to resonate with magical energy."
+        },
+        "Royal Decree": {
+            "description": "An official document bearing the royal seal. It grants access to restricted areas."
+        }
+    },
+    "rooms": {
+        "Tavern": {
+            "description": "A cozy tavern that serves as a refuge for weary travelers. The warmth of the hearth provides comfort from the castle's shadow.\n\nA door leads north.",
+            "exits": {"north": "Alley"},
+            "items": ["rusty key", "torch", "healing potion"],
+            "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=450&h=300&fit=crop",
+            "npc": "The weary Innkeeper",
+            "dialogue": "He leans in close, 'Listen carefully. The castle gate is old and rusted shut - you'll need that key there. And if you're planning to explore deeper, take that torch. The castle holds many secrets in its dark places.'",
+            "look_details": {
+                "default": "The air is thick with the smell of old ale and sawdust. A few grimy tankards are scattered on the tables. The rusty key is hanging on a hook behind the bar, almost out of sight. A sturdy torch rests against the wall."
+            }
+        },
+        "Alley": {
+            "description": "A narrow, shadowy passage between old buildings. A rusted gate blocks the path east to the castle proper.",
+            "exits": {"south": "Tavern", "east": "Castle Gate"},
+            "image_url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=450&h=300&fit=crop",
+            "look_details": {
+                "default": "The alley is cramped and dark. The eastern gate is heavily rusted, its lock covered in years of corrosion. It looks like it hasn't been opened in years."
+            }
+        },
+        "Castle Gate": {
+            "description": "The imposing main entrance to the castle proper. Ancient stone walls tower above you.",
+            "exits": {"west": "Alley", "north": "Great Hall"},
+            "image_url": "https://images.unsplash.com/photo-1520637836862-4d197d17c13a?w=450&h=300&fit=crop",
+            "look_details": {
+                "default": "Massive stone walls loom overhead, their weathered surface telling tales of centuries past. The castle's entrance beckons northward, while the alley retreats to the west."
+            },
+            "locked": true,
+            "key": "rusty key"
+        },
+        "Great Hall": {
+            "description": "The magnificent central hub of the castle. A tall tower rises to the north, while other passages lead east and west. A stern Royal Guard blocks the western door.",
+            "exits": {"north": "Tower", "east": "Library", "south": "Castle Gate", "west": "King's Chambers"},
+            "win_item": "Golden Crown",
+            "image_url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=450&h=300&fit=crop",
+            "npc": "Royal Guard",
+            "dialogue": "My family has guarded these chambers for generations. None shall pass without proper authority.",
+            "look_details": {
+                "default": "Grand tapestries depicting ancient battles hang on the stone walls. The Royal Guard stands unwavering at his post, his stern gaze fixed on the western door to the King's Chambers. A towering archway to the north leads to the central tower."
+            }
+        },
+        "Tower": {
+            "description": "A tall, circular stone tower with a winding spiral staircase. The steps lead both up and down into darkness.",
+            "exits": {"south": "Great Hall", "up": "Observatory", "down": "Dark Cave"},
+            "image_url": "https://images.unsplash.com/photo-1565031491910-e57fac031c41?w=450&h=300&fit=crop",
+            "look_details": {
+                "default": "The spiral staircase winds both upward and downward through the tower. Torch brackets line the walls, casting flickering shadows on the worn stone steps."
+            }
+        },
+        "Dark Cave": {
+            "description": "A pitch-black cave beneath the tower. Without light, you can barely see your hand in front of your face.",
+            "description_lit": "Your torch illuminates the damp cave walls. You can see the glint of strange dust in a crevice and an empty phial lying near a small puddle.",
+            "exits": {"up": "Tower"},
+            "items": ["Strange Dust", "Empty Phial"],
+            "requires_lit": true,
+            "image_url": "https://images.unsplash.com/photo-1551632811-561732d1e306?w=450&h=300&fit=crop",
+            "hazard": {
+                "damage": 15,
+                "message": "Without proper light, you slip on a patch of slick moss and hit your head, losing 15 health!"
+            },
+            "look_details": {
+                "default": "The darkness is almost complete. Cool, damp air fills your lungs. You can hear water dripping somewhere in the darkness.",
+                "if_lit": "Your torch reveals a natural cavern, its walls glistening with moisture. A strange, glittering dust catches the light in a nearby crevice."
+            }
+        },
+        "Library": {
+            "description": "Shelves packed with ancient books line the walls of this quiet library. A mysterious Sphinx sits on a pedestal.",
+            "exits": {"west": "Great Hall"},
+            "image_url": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=450&h=300&fit=crop",
+            "npc": "The Sphinx",
+            "dialogue": "I guard the knowledge of this castle. Those who are wise may pass.",
+            "environmental_puzzle": {
+                "item": "Ancient Scroll",
+                "unlocks": "east",
+                "target_room": "Alchemist's Laboratory",
+                "message": "As you read the Ancient Scroll, the words glow. A nearby bookshelf rumbles and slides aside, revealing a hidden passage to the east!",
+                "description_update": "A newly revealed passage stands open to the east."
+            },
+            "quiz": {
+                "question": "I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
+                "answer": "a map",
+                "reward": "Ancient Scroll",
+                "solved_dialogue": "You are wise indeed. Take this scroll. It contains a secret of this castle."
+            },
+            "look_details": {
+                "default": "Dust motes dance in the slivers of light filtering through a high window. The Sphinx seems to watch you. There's an unusual draft coming from the eastern bookshelf.",
+                "if_has": {
+                    "item": "Ancient Scroll",
+                    "text": "You hold up the Ancient Scroll. The strange script seems to faintly resonate with the bookshelf on the eastern wall, as if they are connected."
+                }
+            }
+        },
+        "Observatory": {
+            "description": "The highest point of the castle, filled with astronomical instruments. A grand telescope points towards the starry sky.",
+            "exits": {"down": "Tower"},
+            "image_url": "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=450&h=300&fit=crop",
+            "npc": "Ghostly Astronomer",
+            "dialogue": "My honor was stolen, and my spirit is bound to this place. Only the true crown, returned to the place of wisdom, can set me free.",
+            "win_item": "Golden Crown",
+            "look_details": {
+                "default": "Starlight streams through the domed glass ceiling. Complex astronomical instruments fill the circular room, centered around a magnificent telescope. The ghost of the Astronomer drifts between the instruments, his form shimmering in the starlight."
+            }
+        },
+        "Alchemist's Laboratory": {
+            "description": "Bubbling potions and strange ingredients line the shelves of this hidden laboratory. A dusty journal lies open on a table.",
+            "exits": {"west": "Library"},
+            "image_url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=450&h=300&fit=crop",
+            "npc": "Alchemist's Journal",
+            "dialogue": "The journal reads: 'To pass unseen, one must combine the dust from the dark with the vessel of emptiness in this very room.'",
+            "crafting": {
+                "ingredients": ["Strange Dust", "Empty Phial"],
+                "output": "Invisibility Potion",
+                "message": "You mix the Strange Dust into the Empty Phial. The mixture bubbles and clears, leaving a shimmering Invisibility Potion!"
+            }
+        },
+        "King's Chambers": {
+            "description": "The opulent private chambers of the king. A large, four-poster bed sits in the corner, while important documents cover a mahogany desk.",
+            "exits": {"east": "Great Hall"},
+            "items": ["King's Diary"],
+            "image_url": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=450&h=300&fit=crop",
+            "npc": "King's Diary",
+            "dialogue": "The final entry reads: 'The truth weighs heavy upon me. My brother, the Astronomer, was the true heir. The Captain of the Guard framed him for treason, and I remained silent. If there is to be justice, the crown must be returned to the place of wisdom, not the seat of power.'",
+            "locked": true,
+            "look_details": {
+                "default": "Rich tapestries adorn the walls, and a thick carpet muffles your footsteps. The king's diary lies open on the desk, its pages filled with troubled writings.",
+                "if_read": "The room seems different now that you know its dark secret. Every luxury feels tainted by the weight of betrayal."
+            },
+            "on_read": {
+                "spawn_item": "Golden Crown",
+                "message": "As you read the diary's shocking revelation, you notice something glinting behind the desk. The Golden Crown!"
+            }
+        }
+    }
+}
